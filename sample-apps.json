@@ -3,61 +3,40 @@
     "name": "Sam",
     "handle": "learningsam20",
     "tagline": "Solve problems… with or without tech.",
-    "deck": "Signal Deck",
-    "one_liner": "I design agent systems that operate under real constraints — durable state, policy gates, and a human in the loop when it matters."
+    "deck": "Sam",
+    "one_liner": "I build agent systems for production: durable state, policy, and a human in the loop."
   },
-  "theme": {
-    "bg": "#070B14",
-    "panel": "#101827",
-    "line": "#243044",
-    "signal": "#5EEAD4",
-    "ink": "#F4F7FB",
-    "muted": "#8B9BB4"
-  },
-  "languages": [
-    { "name": "Python", "bytes": 1409976, "color": "#3776AB" },
-    { "name": "TypeScript", "bytes": 921344, "color": "#3178C6" },
-    { "name": "CSS", "bytes": 78834, "color": "#563D7C" },
-    { "name": "Shell", "bytes": 63606, "color": "#89E051" },
-    { "name": "JavaScript", "bytes": 41147, "color": "#F1E05A" }
-  ],
-  "skills": [
+  "taxonomy": [
     {
-      "title": "Orchestration",
-      "blurb": "Swarms with durable checkpoints, parallel specialists, synthesis.",
-      "pills": ["LangGraph", "FastAPI", "checkpoints"]
+      "title": "Languages",
+      "items": ["Python", "TypeScript", "SQL", "OPA / Rego"]
     },
     {
-      "title": "Governance",
-      "blurb": "Default-deny policy. Signed actions. Tamper-evident audit.",
-      "pills": ["OPA / Rego", "Ed25519", "DataHub"]
+      "title": "Frameworks",
+      "items": ["LangGraph", "FastAPI", "React", "LiteLLM"]
     },
     {
-      "title": "SRE console",
-      "blurb": "OTel correlation, blast-radius maps, human approval gates.",
-      "pills": ["OpenTelemetry", "ServiceNow", "Bedrock"]
+      "title": "Cloud & data",
+      "items": ["AWS", "CockroachDB", "DataHub", "OpenTelemetry"]
     },
     {
-      "title": "Grounded tools",
-      "blurb": "Math and state machines where models invent. Evals after.",
-      "pills": ["SSIM / CIELab", "schedulers", "LangSmith"]
+      "title": "Domains",
+      "items": ["SRE", "Governance", "Retail", "Logistics"]
     }
   ],
-  "platforms": ["python", "ts", "react", "fastapi", "aws", "docker", "postgres", "linux", "githubactions"],
   "apps": [
     {
       "id": "incidenttwin",
       "name": "IncidentTwin",
-      "kind": "Sample app",
       "theme": {
         "name": "Night Ops",
-        "bg": "#0B1220",
+        "bg": "#101827",
         "accent": "#8B7CFF",
         "ink": "#F4F7FB",
         "muted": "#9AA8BD"
       },
-      "domain": "SRE / incident automation",
-      "blurb": "Six-agent swarm: OTel ingest, blast radius, Bedrock diagnosis, human gate, CockroachDB checkpoints.",
+      "domain": "SRE",
+      "blurb": "Multi-agent incident console: telemetry in, blast radius, diagnosis, then a human gate before production changes.",
       "stack": ["LangGraph", "FastAPI", "CockroachDB", "Bedrock"],
       "repo": "learningsam20/agentic_incident_twin",
       "live": "https://xpv9fgm2cc.us-east-1.awsapprunner.com",
@@ -66,37 +45,34 @@
     },
     {
       "id": "controlplane",
-      "name": "Agent Control Plane",
-      "kind": "Sample app",
+      "name": "Control Plane",
       "theme": {
         "name": "Zero Trust",
-        "bg": "#111827",
+        "bg": "#101827",
         "accent": "#E0B44A",
         "ink": "#F8FAFC",
         "muted": "#94A3B8"
       },
-      "domain": "Agent governance",
-      "blurb": "Signed actions, default-deny OPA, reputation, delegation, tamper-evident audit on DataHub lineage.",
+      "domain": "Governance",
+      "blurb": "Every agent action is signed, policy-checked, and written to an audit chain on DataHub lineage.",
       "stack": ["OPA", "Python", "DataHub", "LangGraph"],
       "repo": "learningsam20/agent_control_plane",
       "live": "https://controlplane-a0c4.onrender.com",
       "video": "https://github.com/learningsam20/agent_control_plane/blob/main/assets/demo_video.mp4",
-      "visual": "assets/thumbs/controlplane.jpg",
-      "visual_src": "https://raw.githubusercontent.com/learningsam20/agent_control_plane/main/assets/feature-set.png"
+      "visual": "assets/thumbs/controlplane.png"
     },
     {
       "id": "verafit",
       "name": "VeraFit AI",
-      "kind": "Sample app",
       "theme": {
         "name": "Fitting Room",
-        "bg": "#1C1014",
+        "bg": "#101827",
         "accent": "#FB7185",
         "ink": "#FFF1F2",
         "muted": "#E8B4BC"
       },
-      "domain": "Retail / VTO",
-      "blurb": "Parallel VTO, CIELab color, fabric-allergy agents → explainable keep-probability before checkout.",
+      "domain": "Retail",
+      "blurb": "Fit, color, and fabric agents score a garment on the shopper before checkout — with an explainable keep rate.",
       "stack": ["LangGraph", "YouCam", "React", "FastAPI"],
       "repo": "learningsam20/VeraFitAI",
       "live": null,
@@ -106,16 +82,15 @@
     {
       "id": "sethaul",
       "name": "SetuHaul",
-      "kind": "Sample app",
       "theme": {
         "name": "Dock Hours",
-        "bg": "#042F2E",
+        "bg": "#101827",
         "accent": "#2DD4BF",
         "ink": "#F0FDFA",
         "muted": "#99F6E4"
       },
-      "domain": "Freight logistics",
-      "blurb": "Exception agent + greedy dock scheduler, dual-ETA, CloudWatch and LangSmith evals.",
+      "domain": "Logistics",
+      "blurb": "Dock appointments for freight: exception agent, greedy scheduler, dual-ETA, and traced operational evals.",
       "stack": ["LangGraph", "FastAPI", "CloudWatch", "SQLite"],
       "repo": "learningsam20/sethaul-scheduling",
       "live": "http://100.27.41.46",

@@ -1,18 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="620" height="196" viewBox="0 0 620 196" role="img">
-  <rect width="620" height="196" rx="18" fill="#042F2E"/>
-  <rect width="8" height="196" rx="4" fill="#2DD4BF"/>
-  <text x="28" y="32" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" letter-spacing="2" fill="#2DD4BF">DOCK HOURS · SAMPLE</text>
-  <text x="600" y="32" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#2EE6A6">▶ DEMO  LIVE · n/a</text>
-  <text x="28" y="68" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="26" font-weight="700" fill="#F0FDFA">SetuHaul</text>
-  <text x="28" y="92" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" fill="#99F6E4">Freight logistics</text>
-  <text x="28" y="118" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" fill="#F0FDFA" opacity="0.9">Exception agent + greedy dock scheduler, dual-ETA, CloudWatch</text>
-  <text x="28" y="136" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" fill="#F0FDFA" opacity="0.9">and LangSmith evals.</text>
-  <rect x="28" y="152" width="81" height="22" rx="11" fill="#000000" fill-opacity="0.28"/>
-  <text x="68.5" y="168" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#F0FDFA">LangGraph</text>
-  <rect x="117" y="152" width="66" height="22" rx="11" fill="#000000" fill-opacity="0.28"/>
-  <text x="150.0" y="168" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#F0FDFA">FastAPI</text>
-  <rect x="191" y="152" width="88" height="22" rx="11" fill="#000000" fill-opacity="0.28"/>
-  <text x="235.0" y="168" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#F0FDFA">CloudWatch</text>
-  <rect x="287" y="152" width="59" height="22" rx="11" fill="#000000" fill-opacity="0.28"/>
-  <text x="316.5" y="168" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#F0FDFA">SQLite</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="200" viewBox="0 0 1280 200" role="img">
+  <rect width="1280" height="200" fill="#0D1117"/>
+  <rect x="0" y="0" width="1280" height="200" fill="#161B22"/>
+  <rect x="0" y="0" width="6" height="200" fill="#2DD4BF"/>
+  <text x="28" y="36" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" letter-spacing="1.5" fill="#2DD4BF">LOGISTICS</text>
+  <text x="1252" y="36" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#8B949E">Video  ·  Live  ·  3d</text>
+  <text x="28" y="72" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="26" font-weight="700" fill="#E6EDF3">SetuHaul</text>
+  <text x="28" y="102" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#8B949E">Dock appointments for freight: exception agent, greedy scheduler, dual-ETA, and traced</text>
+  <text x="28" y="122" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#8B949E">operational evals.</text>
+  <rect x="28" y="156" width="90" height="24" rx="4" fill="#0D1117"/>
+  <text x="73.0" y="173" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#E6EDF3">LangGraph</text>
+  <rect x="128" y="156" width="74" height="24" rx="4" fill="#0D1117"/>
+  <text x="165.0" y="173" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#E6EDF3">FastAPI</text>
+  <rect x="212" y="156" width="98" height="24" rx="4" fill="#0D1117"/>
+  <text x="261.0" y="173" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#E6EDF3">CloudWatch</text>
+  <rect x="320" y="156" width="66" height="24" rx="4" fill="#0D1117"/>
+  <text x="353.0" y="173" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#E6EDF3">SQLite</text>
 </svg>

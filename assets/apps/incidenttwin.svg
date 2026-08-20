@@ -1,18 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="620" height="196" viewBox="0 0 620 196" role="img">
-  <rect width="620" height="196" rx="18" fill="#0B1220"/>
-  <rect width="8" height="196" rx="4" fill="#8B7CFF"/>
-  <text x="28" y="32" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" letter-spacing="2" fill="#8B7CFF">NIGHT OPS · SAMPLE</text>
-  <text x="600" y="32" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#9AA8BD">▶ DEMO  REPO · n/a</text>
-  <text x="28" y="68" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="26" font-weight="700" fill="#F4F7FB">IncidentTwin</text>
-  <text x="28" y="92" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" fill="#9AA8BD">SRE / incident automation</text>
-  <text x="28" y="118" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" fill="#F4F7FB" opacity="0.9">Six-agent swarm: OTel ingest, blast radius, Bedrock diagnosis,</text>
-  <text x="28" y="136" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" fill="#F4F7FB" opacity="0.9">human gate, CockroachDB checkpoints.</text>
-  <rect x="28" y="152" width="81" height="22" rx="11" fill="#000000" fill-opacity="0.28"/>
-  <text x="68.5" y="168" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#F4F7FB">LangGraph</text>
-  <rect x="117" y="152" width="66" height="22" rx="11" fill="#000000" fill-opacity="0.28"/>
-  <text x="150.0" y="168" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#F4F7FB">FastAPI</text>
-  <rect x="191" y="152" width="95" height="22" rx="11" fill="#000000" fill-opacity="0.28"/>
-  <text x="238.5" y="168" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#F4F7FB">CockroachDB</text>
-  <rect x="294" y="152" width="66" height="22" rx="11" fill="#000000" fill-opacity="0.28"/>
-  <text x="327.0" y="168" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#F4F7FB">Bedrock</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="200" viewBox="0 0 1280 200" role="img">
+  <rect width="1280" height="200" fill="#0D1117"/>
+  <rect x="0" y="0" width="1280" height="200" fill="#161B22"/>
+  <rect x="0" y="0" width="6" height="200" fill="#8B7CFF"/>
+  <text x="28" y="36" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" letter-spacing="1.5" fill="#8B7CFF">SRE</text>
+  <text x="1252" y="36" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#8B949E">Video  ·  Live  ·  5d</text>
+  <text x="28" y="72" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="26" font-weight="700" fill="#E6EDF3">IncidentTwin</text>
+  <text x="28" y="102" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#8B949E">Multi-agent incident console: telemetry in, blast radius, diagnosis, then a human gate</text>
+  <text x="28" y="122" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#8B949E">before production changes.</text>
+  <rect x="28" y="156" width="90" height="24" rx="4" fill="#0D1117"/>
+  <text x="73.0" y="173" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#E6EDF3">LangGraph</text>
+  <rect x="128" y="156" width="74" height="24" rx="4" fill="#0D1117"/>
+  <text x="165.0" y="173" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#E6EDF3">FastAPI</text>
+  <rect x="212" y="156" width="106" height="24" rx="4" fill="#0D1117"/>
+  <text x="265.0" y="173" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#E6EDF3">CockroachDB</text>
+  <rect x="328" y="156" width="74" height="24" rx="4" fill="#0D1117"/>
+  <text x="365.0" y="173" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#E6EDF3">Bedrock</text>
 </svg>
