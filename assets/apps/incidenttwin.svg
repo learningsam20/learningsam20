@@ -2,7 +2,7 @@
   <rect width="620" height="196" rx="18" fill="#0B1220"/>
   <rect width="8" height="196" rx="4" fill="#8B7CFF"/>
   <text x="28" y="32" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" letter-spacing="2" fill="#8B7CFF">NIGHT OPS · SAMPLE</text>
-  <text x="600" y="32" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#9AA8BD">▶ DEMO  REPO · n/a</text>
+  <text x="600" y="32" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#2EE6A6">▶ DEMO  LIVE · 4d ago</text>
   <text x="28" y="68" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="26" font-weight="700" fill="#F4F7FB">IncidentTwin</text>
   <text x="28" y="92" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" fill="#9AA8BD">SRE / incident automation</text>
   <text x="28" y="118" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" fill="#F4F7FB" opacity="0.9">Six-agent swarm: OTel ingest, blast radius, Bedrock diagnosis,</text>

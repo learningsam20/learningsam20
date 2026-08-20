@@ -2,7 +2,7 @@
   <rect width="620" height="196" rx="18" fill="#111827"/>
   <rect width="8" height="196" rx="4" fill="#E0B44A"/>
   <text x="28" y="32" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" letter-spacing="2" fill="#E0B44A">ZERO TRUST · SAMPLE</text>
-  <text x="600" y="32" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#94A3B8">▶ DEMO  REPO · n/a</text>
+  <text x="600" y="32" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#94A3B8">▶ DEMO  REPO · 11d ago</text>
   <text x="28" y="68" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="26" font-weight="700" fill="#F8FAFC">Agent Control Plane</text>
   <text x="28" y="92" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" fill="#94A3B8">Agent governance</text>
   <text x="28" y="118" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" fill="#F8FAFC" opacity="0.9">Signed actions, default-deny OPA, reputation, delegation,</text>
