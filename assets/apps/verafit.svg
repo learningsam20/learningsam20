@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="196" viewBox="0 0 620 196" role="img">
+  <rect width="620" height="196" rx="18" fill="#1C1014"/>
+  <rect width="8" height="196" rx="4" fill="#FB7185"/>
+  <text x="28" y="32" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" letter-spacing="2" fill="#FB7185">FITTING ROOM · SPOTLIGHT</text>
+  <text x="600" y="32" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#E8B4BC">▶ DEMO  REPO · n/a</text>
+  <text x="28" y="68" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="26" font-weight="700" fill="#FFF1F2">VeraFit AI</text>
+  <text x="28" y="92" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" fill="#E8B4BC">Retail / VTO</text>
+  <text x="28" y="118" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" fill="#FFF1F2" opacity="0.9">Parallel VTO, CIELab color, fabric-allergy agents →</text>
+  <text x="28" y="136" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" fill="#FFF1F2" opacity="0.9">explainable keep-probability before checkout.</text>
+  <rect x="28" y="152" width="81" height="22" rx="11" fill="#000000" fill-opacity="0.28"/>
+  <text x="68.5" y="168" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#FFF1F2">LangGraph</text>
+  <rect x="117" y="152" width="59" height="22" rx="11" fill="#000000" fill-opacity="0.28"/>
+  <text x="146.5" y="168" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#FFF1F2">YouCam</text>
+  <rect x="184" y="152" width="52" height="22" rx="11" fill="#000000" fill-opacity="0.28"/>
+  <text x="210.0" y="168" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#FFF1F2">React</text>
+  <rect x="244" y="152" width="66" height="22" rx="11" fill="#000000" fill-opacity="0.28"/>
+  <text x="277.0" y="168" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#FFF1F2">FastAPI</text>
+</svg>
