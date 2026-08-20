@@ -6,6 +6,20 @@
     "deck": "Sam",
     "one_liner": "I build agent systems for production: durable state, policy, and a human in the loop."
   },
+  "approach": [
+    {
+      "title": "Durable state",
+      "body": "Checkpoints and memory so a killed worker can resume, not restart from a blank prompt."
+    },
+    {
+      "title": "Policy first",
+      "body": "Identity, default-deny rules, and an audit trail before an agent is allowed to change anything."
+    },
+    {
+      "title": "Grounded tools",
+      "body": "Schedulers, scores, and SQL where a model would invent. The LLM handles language, not facts."
+    }
+  ],
   "taxonomy": [
     {
       "title": "Languages",
@@ -36,7 +50,7 @@
         "muted": "#9AA8BD"
       },
       "domain": "SRE",
-      "blurb": "Multi-agent incident console: telemetry in, blast radius, diagnosis, then a human gate before production changes.",
+      "blurb": "SRE console. Agents diagnose an outage, then wait for approval before they change production.",
       "stack": ["LangGraph", "FastAPI", "CockroachDB", "Bedrock"],
       "repo": "learningsam20/agentic_incident_twin",
       "live": "https://xpv9fgm2cc.us-east-1.awsapprunner.com",
@@ -54,7 +68,7 @@
         "muted": "#94A3B8"
       },
       "domain": "Governance",
-      "blurb": "Every agent action is signed, policy-checked, and written to an audit chain on DataHub lineage.",
+      "blurb": "Governance for AI agents. Every action is signed, checked against policy, and written to an audit log.",
       "stack": ["OPA", "Python", "DataHub", "LangGraph"],
       "repo": "learningsam20/agent_control_plane",
       "live": "https://controlplane-a0c4.onrender.com",
@@ -72,7 +86,7 @@
         "muted": "#E8B4BC"
       },
       "domain": "Retail",
-      "blurb": "Fit, color, and fabric agents score a garment on the shopper before checkout — with an explainable keep rate.",
+      "blurb": "Apparel try-on. Fit, color, and fabric are scored on the shopper before they buy.",
       "stack": ["LangGraph", "YouCam", "React", "FastAPI"],
       "repo": "learningsam20/VeraFitAI",
       "live": null,
@@ -90,7 +104,7 @@
         "muted": "#99F6E4"
       },
       "domain": "Logistics",
-      "blurb": "Dock appointments for freight: exception agent, greedy scheduler, dual-ETA, and traced operational evals.",
+      "blurb": "Freight dock scheduling. Drivers report delays; the system rebooks a slot and records what happened.",
       "stack": ["LangGraph", "FastAPI", "CloudWatch", "SQLite"],
       "repo": "learningsam20/sethaul-scheduling",
       "live": "http://100.27.41.46",

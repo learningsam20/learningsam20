@@ -23,19 +23,19 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install ffmpeg
-        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Install fonts
+        run: sudo apt-get update && sudo apt-get install -y fonts-dejavu-core
 
-      - name: Render cards + README
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python scripts/render_readme.py
+      - name: Render profile
+        run: |
+          pip install -r requirements.txt
+          python scripts/render_readme.py
 
       - name: Commit if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add README.md assets/
+          git add README.md assets/cards
           git diff --staged --quiet && echo "No changes" && exit 0
           git commit -m "Refresh profile cards"
           git push

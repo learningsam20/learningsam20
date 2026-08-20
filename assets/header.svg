@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="200" viewBox="0 0 1280 200" role="img">
-  <rect width="1280" height="200" fill="#0D1117"/>
-  <rect x="48" y="188" width="80" height="3" rx="1.5" fill="#3FB950"/>
-  <text x="48" y="52" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#6E7681">learningsam20</text>
-  <text x="48" y="104" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="44" font-weight="700" fill="#E6EDF3">Sam</text>
-  <text x="48" y="132" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" fill="#8B949E">I build agent systems for production: durable state, policy, and a human in the loop.</text>
-
-</svg>
