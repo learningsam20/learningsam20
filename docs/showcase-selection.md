@@ -60,11 +60,12 @@ first impression for this positioning. A fork is not presented as original work.
 - The masthead and opening emphasize emerging technology, rapid experimentation,
   and end-to-end systems instead of a personal-name heading. Experience is shown
   through project mechanisms, not invented years, titles, or speed metrics.
-- The header carries the motto “Solve the issue - tech or otherwise” with
-  “Apps · Applied AI · Cloud · Innovation.” The opening puts the problem before
-  the technology. “Projects in practice” replaces the earlier portfolio heading
-  and removes its redundant introduction. “How I work” is a four-part visual
-  sequence with a complete text alternative.
+- The header reads “From emerging tech to working systems.” with
+  “Apps · Applied AI · Cloud · Innovation” and
+  “Analyze. Explore. Build. Keep learning.” The opening carries the motto:
+  “Solve the issue—tech or otherwise. Understand the problem. Choose what works.”
+  “Recent work” introduces the projects without a redundant description.
+  “How I work” is a four-part visual sequence with a complete text alternative.
 - Capsule images have transparent surroundings in both themes. The HTML preview
   retains each source's original theme identity across repeated toggle cycles,
   rather than inferring it from a media attribute it has already changed.
