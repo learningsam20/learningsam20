@@ -2,25 +2,26 @@
   "profile": {
     "name": "Sam",
     "handle": "learningsam20",
-    "tagline": "Solve problems… with or without tech.",
-    "one_liner": "I turn emerging AI capabilities into **end-to-end applications**—combining rapid experimentation with the engineering that makes a system worth using. This portfolio brings together agent orchestration, cloud infrastructure, retrieval, and product design across six distinct problem spaces."
+    "tagline": "Solve the issue - tech or otherwise",
+    "areas": "Apps · Applied AI · Cloud · Innovation",
+    "one_liner": "**The problem comes first.** Sometimes the answer is a better workflow; sometimes it's an app, an agent, or a cloud service. I explore the options, prototype quickly, and build around what works."
   },
   "approach": [
     {
-      "title": "Explore early",
-      "body": "Try new models, frameworks, and cloud capabilities on real problems."
+      "title": "Frame the problem",
+      "body": "Find the constraint. Question the default."
     },
     {
-      "title": "Build fast",
-      "body": "Get an end-to-end workflow working. Refine what the experiment reveals."
+      "title": "Experiment early",
+      "body": "Try new tech. Keep what adds value."
     },
     {
-      "title": "Engineer the boundaries",
-      "body": "Durable state. Grounded tools. Scoped access. Human control."
+      "title": "Build end to end",
+      "body": "Prototype quickly. Engineer the boundaries."
     },
     {
-      "title": "Learn from evidence",
-      "body": "Trace behavior, test failure paths, and let evaluations guide the next iteration."
+      "title": "Measure. Iterate.",
+      "body": "Test failure paths. Improve with evidence."
     }
   ],
   "taxonomy": [

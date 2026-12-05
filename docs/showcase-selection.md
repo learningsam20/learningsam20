@@ -42,8 +42,10 @@ first impression for this positioning. A fork is not presented as original work.
 ## Presentation rules
 
 - Six features in three two-column GitHub-native tables, ordered by complementary
-  engineering signal. Each pair shares title, media, story, and feature rows so
-  all corresponding elements align without custom CSS. Pin the same six repositories manually on the profile.
+  engineering signal. Each project occupies one continuous cell, removing internal
+  horizontal dividers without relying on CSS GitHub strips. Fixed-height media
+  and feature panels precede the variable-height native story, preserving
+  alignment. Pin the same six repositories manually on the profile.
 - Light/dark images use `<picture>` with a normal light fallback.
 - Project titles and stories remain native HTML text. Plain titles have compact
   source/video icons beside them, with an evaluation icon where applicable.
@@ -58,6 +60,14 @@ first impression for this positioning. A fork is not presented as original work.
 - The masthead and opening emphasize emerging technology, rapid experimentation,
   and end-to-end systems instead of a personal-name heading. Experience is shown
   through project mechanisms, not invented years, titles, or speed metrics.
+- The header carries the motto “Solve the issue - tech or otherwise” with
+  “Apps · Applied AI · Cloud · Innovation.” The opening puts the problem before
+  the technology. “Projects in practice” replaces the earlier portfolio heading
+  and removes its redundant introduction. “How I work” is a four-part visual
+  sequence with a complete text alternative.
+- Capsule images have transparent surroundings in both themes. The HTML preview
+  retains each source's original theme identity across repeated toggle cycles,
+  rather than inferring it from a media attribute it has already changed.
 
 ## Maintenance
 

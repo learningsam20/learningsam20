@@ -30,7 +30,7 @@ class ProfileTests(unittest.TestCase):
         apps = self.data["apps"]
         self.assertEqual(len(apps), 6)
         self.assertEqual(len({a["repo"] for a in apps}), 6)
-        self.assertEqual(self.readme.count('<td width="50%"'), 24)
+        self.assertEqual(self.readme.count('<td width="50%"'), 6)
 
     def test_text_is_not_image_only(self):
         for app in self.data["apps"]:
@@ -44,9 +44,9 @@ class ProfileTests(unittest.TestCase):
                 image.verify()
 
     def test_picture_has_theme_sources_and_fallback(self):
-        self.assertEqual(self.readme.count("<picture>"), 13)
-        self.assertEqual(self.readme.count('(prefers-color-scheme: dark)'), 13)
-        self.assertEqual(self.readme.count('<img src="'), 25)
+        self.assertEqual(self.readme.count("<picture>"), 14)
+        self.assertEqual(self.readme.count('(prefers-color-scheme: dark)'), 14)
+        self.assertEqual(self.readme.count('<img src="'), 26)
 
     def test_no_unverified_live_calls_to_action(self):
         self.assertNotIn(">Live", self.readme)
@@ -59,7 +59,7 @@ class ProfileTests(unittest.TestCase):
     def test_variable_project_counts(self):
         for count in (0, 1, 3, 6):
             data = {**self.data, "apps": self.data["apps"][:count]}
-            self.assertEqual(renderer.render_readme(data).count('<td width="50%"'), count * 4)
+            self.assertEqual(renderer.render_readme(data).count('<td width="50%"'), count)
 
     def test_generated_dimensions(self):
         for mode in renderer.MODES:
@@ -75,13 +75,26 @@ class ProfileTests(unittest.TestCase):
         self.assertEqual(self.readme.count("Prominent tech features"), 6)
         self.assertEqual(self.readme.count('alt="Watch demo"'), 5)
         self.assertEqual(self.readme.count('alt="Source code"'), 6)
-        self.assertIn("rapid experimentation", self.readme)
+        self.assertIn("The problem comes first.", self.readme)
+        self.assertIn("Solve the issue - tech or otherwise", self.readme)
+        self.assertIn("Apps · Applied AI · Cloud · Innovation", self.readme)
+        self.assertNotIn("Selected builds", self.readme)
 
-    def test_each_pair_uses_shared_alignment_rows(self):
+    def test_each_project_has_one_continuous_cell(self):
         for index in range(0, 6, 2):
             pair = renderer.project_pair(self.data["apps"][index:index + 2])
-            self.assertEqual(pair.count("<tr>"), 4)
-            self.assertEqual(pair.count('<td width="50%"'), 8)
+            self.assertEqual(pair.count("<tr>"), 1)
+            self.assertEqual(pair.count('<td width="50%"'), 2)
+            # Story follows fixed-height media/features, so text cannot move them.
+            self.assertLess(pair.index("Prominent tech features"),
+                            pair.index(renderer.escape(self.data["apps"][index]["blurb"])))
+
+    def test_visual_principles_have_complete_text_alternative(self):
+        for step in self.data["approach"]:
+            self.assertIn(step["title"], self.readme)
+            self.assertIn(step["body"], self.readme)
+        for mode in renderer.MODES:
+            self.assertEqual(renderer.approach_panel(self.data["approach"], mode).size, (1600, 330))
 
     def test_capsule_labels_fit_without_clipping(self):
         measure = renderer.ImageDraw.Draw(Image.new("RGB", (1, 1)))
@@ -89,6 +102,16 @@ class ProfileTests(unittest.TestCase):
             self.assertEqual(len(app["features"]), 4)
             for label in app["features"]:
                 self.assertLess(measure.textlength(label, font=renderer.font(24)), 420)
+
+    def test_capsule_surroundings_are_transparent(self):
+        for mode in renderer.MODES:
+            for app in self.data["apps"]:
+                image = renderer.feature_capsules(app, mode)
+                self.assertEqual(image.mode, "RGBA")
+                self.assertEqual(image.getpixel((0, 0))[3], 0)
+                with Image.open(ROOT / "assets/cards" / f'{app["id"]}-features-{mode}.png') as saved:
+                    self.assertEqual(saved.mode, "RGBA")
+                    self.assertEqual(saved.getpixel((0, 0))[3], 0)
 
     def test_readme_html_is_balanced(self):
         class Balance(HTMLParser):

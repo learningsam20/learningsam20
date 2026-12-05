@@ -33,7 +33,7 @@ def font(size: int, bold: bool = False) -> ImageFont.FreeTypeFont:
 
 def save(image: Image.Image, name: str) -> None:
     CARDS_DIR.mkdir(parents=True, exist_ok=True)
-    image.convert("RGB").save(CARDS_DIR / name, optimize=True)
+    image.save(CARDS_DIR / name, optimize=True)
 
 
 def hero(mode: str, profile: dict) -> Image.Image:
@@ -44,12 +44,12 @@ def hero(mode: str, profile: dict) -> Image.Image:
         color = tuple(int(a + (b - a) * t) for a, b in zip((13, 24, 36), (22, 43, 56)))
         ImageDraw.Draw(image).line((0, y, 1600, y), fill=color)
     draw = ImageDraw.Draw(image)
-    draw.text((64, 45), "APPLIED AI   /   CLOUD   /   EXPERIMENTATION",
+    draw.text((64, 45), profile["areas"].upper().replace(" · ", "   /   "),
               font=font(20, True), fill="#7EE6CC")
-    draw.text((57, 107), "From emerging tech", font=font(82, True), fill="#F2F6F8")
-    draw.text((57, 210), "to working systems.", font=font(82, True), fill="#F2F6F8")
+    draw.text((57, 107), "Solve the issue -", font=font(82, True), fill="#F2F6F8")
+    draw.text((57, 210), "tech or otherwise.", font=font(82, True), fill="#F2F6F8")
     draw.line((64, 341, 164, 341), fill="#7EE6CC", width=5)
-    draw.text((64, 377), "Explore quickly. Build deeply. Keep learning.",
+    draw.text((64, 377), "Start with the problem. Stay open to the answer.",
               font=font(27), fill="#B4C4CF")
     # Abstract connected capabilities: no fabricated metrics or experience claims.
     for x in range(1180, 1550, 30):
@@ -62,6 +62,37 @@ def hero(mode: str, profile: dict) -> Image.Image:
         draw.ellipse((x - 13, y - 13, x + 13, y + 13), fill="#102C37", outline="#7EE6CC", width=3)
         if i == 3:
             draw.ellipse((x - 5, y - 5, x + 5, y + 5), fill="#7EE6CC")
+    return image
+
+
+def approach_panel(steps: list[dict], mode: str) -> Image.Image:
+    """Four visual principles, with a full text alternative in the README."""
+    pal = MODES[mode]
+    image = Image.new("RGB", (1600, 330), pal["card"])
+    draw = ImageDraw.Draw(image)
+    accents = ["#087F78", "#2868B0", "#7759B0", "#9B6428"] if mode == "light" else [
+        "#7EE6CC", "#8BBBF2", "#C0A7F0", "#F0C17B"]
+    for i, step in enumerate(steps):
+        x, y, w = 4 + i * 402, 5, 385
+        accent = accents[i]
+        draw.rounded_rectangle((x, y, x + w, 319), 20,
+                               fill=pal["bg"], outline=pal["line"], width=2)
+        draw.rounded_rectangle((x + 24, 28, x + 86, 90), 18, fill=pal["card"],
+                               outline=accent, width=2)
+        draw.text((x + 37, 43), f"{i+1:02}", font=font(25, True), fill=accent)
+        draw.line((x + 107, 59, x + w - 28, 59), fill=pal["line"], width=2)
+        draw.text((x + 24, 124), step["title"], font=font(28, True), fill=pal["ink"])
+        line, lines = "", []
+        for word in step["body"].split():
+            trial = (line + " " + word).strip()
+            if draw.textlength(trial, font=font(25)) > w - 48 and line:
+                lines.append(line)
+                line = word
+            else:
+                line = trial
+        lines.append(line)
+        for index, text in enumerate(lines):
+            draw.text((x + 24, 181 + index * 37), text, font=font(25), fill=pal["muted"])
     return image
 
 
@@ -106,7 +137,7 @@ def app_image(app: dict, mode: str) -> Image.Image:
 
 def feature_capsules(app: dict, mode: str) -> Image.Image:
     pal = MODES[mode]
-    image = Image.new("RGB", (1000, 150), pal["card"])
+    image = Image.new("RGBA", (1000, 150), (0, 0, 0, 0))
     draw = ImageDraw.Draw(image)
     for index, label in enumerate(app["features"]):
         x, y = 4 + (index % 2) * 500, 4 + (index // 2) * 74
@@ -156,27 +187,23 @@ def project_title(app: dict) -> str:
 
 
 def project_pair(apps: list[dict]) -> str:
-    """Shared rows keep titles, media, descriptions and capsule blocks aligned.
+    """One continuous cell per project, with no internal table dividers.
 
-    GitHub strips custom CSS; alignment must be structural, not CSS-dependent.
+    Equal media and feature heights align these elements. Variable-height native
+    story text comes last, so it cannot shift a neighboring feature grid.
     """
-    rows = []
-    for section in ("title", "media", "story", "features"):
-        cells = []
-        for app in apps:
-            if section == "title":
-                content = project_title(app)
-            elif section == "media":
-                target = app.get("video") or f'https://github.com/{app["repo"]}'
-                content = f'<a href="{target}">{picture(app["id"], app["alt"])}</a>'
-            elif section == "story":
-                content = f'<p>{escape(app["blurb"])}</p>'
-            else:
-                content = '<p><strong>Prominent tech features</strong></p>' + picture(
-                    f'{app["id"]}-features', "; ".join(app["features"]))
-            cells.append(f'<td width="50%" valign="top">{content}</td>')
-        rows.append("<tr>\n" + "\n".join(cells) + "\n</tr>")
-    return "<table>\n" + "\n".join(rows) + "\n</table>"
+    cells = []
+    for app in apps:
+        target = app.get("video") or f'https://github.com/{app["repo"]}'
+        content = (
+            project_title(app)
+            + f'\n<p><a href="{target}">{picture(app["id"], app["alt"])}</a></p>'
+            + '\n<p><strong>Prominent tech features</strong><br>'
+            + picture(f'{app["id"]}-features', "; ".join(app["features"])) + "</p>"
+            + f'\n<p>{escape(app["blurb"])}</p>'
+        )
+        cells.append(f'<td width="50%" valign="top">\n{content}\n</td>')
+    return "<table>\n<tr>\n" + "\n".join(cells) + "\n</tr>\n</table>"
 
 
 def render_readme(data: dict) -> str:
@@ -184,21 +211,21 @@ def render_readme(data: dict) -> str:
     rows = []
     for index in range(0, len(data["apps"]), 2):
         rows.append(project_pair(data["apps"][index:index + 2]))
-    approach = "\n".join(f'- **{p["title"]}.** {p["body"]}' for p in data["approach"])
+    approach = picture("approach", " → ".join(
+        f'{index+1}. {step["title"]}: {step["body"]}'
+        for index, step in enumerate(data["approach"])))
     stack = "\n".join(f'| **{p["title"]}** | {" · ".join(p["items"])} |' for p in data["taxonomy"])
     more = "\n".join(f'- **[{p["name"]}](https://github.com/{p["repo"]})** — {p["blurb"]}' for p in data["more"])
     result = f"""<!-- Generated by scripts/render_readme.py. Edit sample-apps.json, then run the renderer. -->
-{picture("hero", "From emerging tech to working systems. Applied AI, cloud, experimentation. Explore quickly. Build deeply. Keep learning.")}
+{picture("hero", profile["areas"] + ". " + profile["tagline"] + ". Start with the problem. Stay open to the answer.")}
 
 {profile["one_liner"]}
 
-[Selected builds](#selected-builds) &nbsp;·&nbsp; [How I work](#how-i-work) &nbsp;·&nbsp; [Toolkit](#toolkit) &nbsp;·&nbsp; [All repositories ↗](https://github.com/{profile["handle"]}?tab=repositories)
+[Projects](#projects-in-practice) &nbsp;·&nbsp; [How I work](#how-i-work) &nbsp;·&nbsp; [Toolkit](#toolkit) &nbsp;·&nbsp; [All repositories ↗](https://github.com/{profile["handle"]}?tab=repositories)
 
 ---
 
-## Selected builds
-
-From agents that recover after a crash to policy-checked actions and parallel visual reasoning—six ways to move beyond a chat interface.
+## Projects in practice
 
 {chr(10).join(rows)}
 
@@ -229,6 +256,7 @@ def main() -> None:
     data = json.loads(DATA_PATH.read_text(encoding="utf-8"))
     for mode in MODES:
         save(hero(mode, data["profile"]), f"hero-{mode}.png")
+        save(approach_panel(data["approach"], mode), f"approach-{mode}.png")
         for app in data["apps"]:
             save(app_image(app, mode), f'{app["id"]}-{mode}.png')
             save(feature_capsules(app, mode), f'{app["id"]}-features-{mode}.png')
