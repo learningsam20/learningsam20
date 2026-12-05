@@ -3,113 +3,127 @@
     "name": "Sam",
     "handle": "learningsam20",
     "tagline": "Solve problems… with or without tech.",
-    "deck": "Sam",
-    "one_liner": "I build agent systems for production: durable state, policy, and a human in the loop."
+    "one_liner": "I build agent systems with an emphasis on **durable execution, policy boundaries, and human oversight**. My projects connect AI to real workflows—from incident response and cloud orchestration to healthcare and retail."
   },
   "approach": [
     {
-      "title": "Durable state",
-      "body": "Checkpoints and memory so a killed worker can resume, not restart from a blank prompt."
+      "title": "Make state durable",
+      "body": "Persist checkpoints and useful memory so interrupted work can resume instead of starting from a blank prompt."
     },
     {
-      "title": "Policy first",
-      "body": "Identity, default-deny rules, and an audit trail before an agent is allowed to change anything."
+      "title": "Put policy before action",
+      "body": "Use scoped identity, explicit authorization, and review gates before an agent changes anything consequential."
     },
     {
-      "title": "Grounded tools",
-      "body": "Schedulers, scores, and SQL where a model would invent. The LLM handles language, not facts."
+      "title": "Ground decisions in tools",
+      "body": "Use deterministic code for scheduling, scoring, and access checks; use models where language and synthesis help."
+    },
+    {
+      "title": "Make behavior inspectable",
+      "body": "Keep evidence, evaluation, traces, and decision records close to the workflow—not as an afterthought."
     }
   ],
   "taxonomy": [
-    {
-      "title": "Languages",
-      "items": ["Python", "TypeScript", "SQL", "OPA / Rego"]
-    },
-    {
-      "title": "Frameworks",
-      "items": ["LangGraph", "FastAPI", "React", "LiteLLM"]
-    },
-    {
-      "title": "Cloud & data",
-      "items": ["AWS", "CockroachDB", "DataHub", "OpenTelemetry"]
-    },
-    {
-      "title": "Domains",
-      "items": ["SRE", "Governance", "Retail", "Logistics"]
-    }
+    {"title": "Languages", "items": ["Python", "TypeScript", "SQL", "Rego"]},
+    {"title": "Agents & APIs", "items": ["LangGraph", "FastAPI", "LiteLLM", "MCP"]},
+    {"title": "Interfaces", "items": ["React", "Vite"]},
+    {"title": "Cloud & data", "items": ["AWS / Bedrock", "Azure / Microsoft Foundry", "CockroachDB", "PostgreSQL / pgvector"]},
+    {"title": "Trust & operations", "items": ["OPA", "Keycloak / OIDC", "DataHub", "OpenTelemetry", "Prometheus / Grafana"]}
   ],
   "apps": [
     {
       "id": "incidenttwin",
       "name": "IncidentTwin",
-      "theme": {
-        "name": "Night Ops",
-        "bg": "#101827",
-        "accent": "#8B7CFF",
-        "ink": "#F4F7FB",
-        "muted": "#9AA8BD"
-      },
-      "domain": "SRE",
-      "blurb": "SRE console. Agents diagnose an outage, then wait for approval before they change production.",
-      "stack": ["LangGraph", "FastAPI", "CockroachDB", "Bedrock"],
+      "domain": "01 / Reliability",
+      "blurb": "An SRE command center that connects incident diagnosis, operational memory, and human-reviewed remediation.",
+      "focus": "Durable checkpoints, failure-aware retrieval, and explicit approval before remediation.",
+      "stack": ["LangGraph", "FastAPI", "CockroachDB", "AWS Bedrock"],
       "repo": "learningsam20/agentic_incident_twin",
-      "live": "https://xpv9fgm2cc.us-east-1.awsapprunner.com",
       "video": "https://youtu.be/kwHQFXjggWY",
-      "visual": "assets/thumbs/incidenttwin.png"
+      "visual": "assets/thumbs/incidenttwin.png",
+      "alt": "IncidentTwin command center with incident feed, service map, checkpointed workflow, and human approval gateway."
     },
     {
       "id": "controlplane",
-      "name": "Control Plane",
-      "theme": {
-        "name": "Zero Trust",
-        "bg": "#101827",
-        "accent": "#E0B44A",
-        "ink": "#F8FAFC",
-        "muted": "#94A3B8"
-      },
-      "domain": "Governance",
-      "blurb": "Governance for AI agents. Every action is signed, checked against policy, and written to an audit log.",
-      "stack": ["OPA", "Python", "DataHub", "LangGraph"],
+      "name": "Agent Control Plane",
+      "domain": "02 / Governance",
+      "blurb": "A governance layer that makes agent identity, policy decisions, delegation, and data lineage visible in one console.",
+      "focus": "Signed actions, default-deny authorization, and a tamper-evident audit chain.",
+      "stack": ["OPA / Rego", "DataHub", "LangGraph", "OpenTelemetry"],
       "repo": "learningsam20/agent_control_plane",
-      "live": "https://controlplane-a0c4.onrender.com",
       "video": "https://github.com/learningsam20/agent_control_plane/blob/main/assets/demo_video.mp4",
-      "visual": "assets/thumbs/controlplane.png"
+      "visual": "assets/thumbs/controlplane.png",
+      "alt": "Agent Control Plane console showing governance controls, policy decisions, and agent operations."
+    },
+    {
+      "id": "azureflow",
+      "name": "Agent Flow / Azure",
+      "domain": "03 / Cloud orchestration",
+      "blurb": "A multi-agent workflow platform combining Microsoft Foundry agents with Azure-native orchestration and human approval.",
+      "focus": "Managed identity, declarative workflows, role-scoped access, and pause/resume controls.",
+      "stack": ["Microsoft Foundry", "Logic Apps", "FastAPI", "Cosmos DB"],
+      "repo": "learningsam20/agent-flow-azure",
+      "video": "https://youtu.be/0E8yZyupPd0",
+      "visual": "assets/thumbs/azureflow.png",
+      "alt": "Agent Flow Azure workflow canvas from the project's own documented demo."
+    },
+    {
+      "id": "cloudserve",
+      "name": "CloudServe Assistant",
+      "domain": "04 / Evaluation & retrieval",
+      "blurb": "A support-triage service that classifies requests, retrieves evidence, and routes to a guarded response or escalation.",
+      "focus": "Rules-first routing, hybrid retrieval, an offline evaluation harness, and decision logging.",
+      "stack": ["LangGraph", "scikit-learn", "Chroma", "Prometheus"],
+      "repo": "learningsam20/cloudserve-assist",
+      "evidence": "https://github.com/learningsam20/cloudserve-assist/tree/main/evaluation/results",
+      "visual": null,
+      "alt": "CloudServe pipeline illustration: classify with rules and ML, retrieve evidence, route in code, then validate and log."
+    },
+    {
+      "id": "sahyog",
+      "name": "Sahyog Care Companion",
+      "domain": "05 / Healthcare workflows",
+      "blurb": "A demonstration of care intake, appointment booking, cited record questions, and clinician-reviewed consultation drafts.",
+      "focus": "Role-scoped records, gated data egress, and explicit clinician sign-off. Synthetic/public data only; not a medical device.",
+      "stack": ["FastAPI", "React", "PostgreSQL / pgvector", "Keycloak"],
+      "repo": "learningsam20/healthcare_companion",
+      "video": "https://youtu.be/JolTY535foc",
+      "visual": "assets/thumbs/sahyog.png",
+      "alt": "Sahyog doctor-scribe interface with a transcript and consultation draft for clinician review and sign-off."
     },
     {
       "id": "verafit",
       "name": "VeraFit AI",
-      "theme": {
-        "name": "Fitting Room",
-        "bg": "#101827",
-        "accent": "#FB7185",
-        "ink": "#FFF1F2",
-        "muted": "#E8B4BC"
-      },
-      "domain": "Retail",
-      "blurb": "Apparel try-on. Fit, color, and fabric are scored on the shopper before they buy.",
-      "stack": ["LangGraph", "YouCam", "React", "FastAPI"],
+      "domain": "06 / Applied product AI",
+      "blurb": "A virtual try-on and shopping prototype that combines image generation, color analysis, preference signals, and merchant insights.",
+      "focus": "Parallel specialist agents with inspectable fit, color, and fabric scoring.",
+      "stack": ["React", "FastAPI", "LangGraph", "YouCam"],
       "repo": "learningsam20/VeraFitAI",
-      "live": null,
       "video": "https://youtu.be/PdCjiCqF1f0",
-      "visual": "assets/thumbs/verafit.jpg"
+      "visual": "assets/thumbs/verafit.jpg",
+      "alt": "VeraFit AI shopping interface illustrating its virtual try-on and personalized shopping experience."
+    }
+  ],
+  "more": [
+    {
+      "name": "SetuHaul",
+      "repo": "learningsam20/sethaul-scheduling",
+      "blurb": "Freight dock scheduling with deterministic slot allocation, exception handling, and warehouse confirmations."
     },
     {
-      "id": "sethaul",
-      "name": "SetuHaul",
-      "theme": {
-        "name": "Dock Hours",
-        "bg": "#101827",
-        "accent": "#2DD4BF",
-        "ink": "#F0FDFA",
-        "muted": "#99F6E4"
-      },
-      "domain": "Logistics",
-      "blurb": "Freight dock scheduling. Drivers report delays; the system rebooks a slot and records what happened.",
-      "stack": ["LangGraph", "FastAPI", "CloudWatch", "SQLite"],
-      "repo": "learningsam20/sethaul-scheduling",
-      "live": "http://100.27.41.46",
-      "video": "https://youtu.be/PbZfW4ShMTg",
-      "visual": "assets/thumbs/sethaul.png"
+      "name": "BioMed Hybrid Search",
+      "repo": "learningsam20/biommed_eval",
+      "blurb": "Biomedical literature retrieval with BM25/dense fusion, passage-bound citations, and offline retrieval experiments."
+    },
+    {
+      "name": "Cloud-native Agent Flow",
+      "repo": "learningsam20/agent-flow-cloud-native",
+      "blurb": "A provider-neutral workflow contract with Azure, AWS, and GCP execution adapters; explore the cloud-specific architecture and setup."
+    },
+    {
+      "name": "NovaMart / Strands",
+      "repo": "learningsam20/multi-agent-strands",
+      "blurb": "Specialist customer-support agents using the Strands SDK, Bedrock AgentCore, and shared DynamoDB workflow state."
     }
   ]
 }

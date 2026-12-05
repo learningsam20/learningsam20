@@ -1,0 +1,102 @@
+"""Small, offline checks for the generated GitHub profile."""
+import importlib.util
+import json
+import re
+import unittest
+from html.parser import HTMLParser
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
+
+from PIL import Image
+
+ROOT = Path(__file__).resolve().parents[1]
+spec = importlib.util.spec_from_file_location("renderer", ROOT / "scripts/render_readme.py")
+renderer = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(renderer)
+
+
+class ProfileTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.data = json.loads((ROOT / "sample-apps.json").read_text())
+        cls.readme = renderer.render_readme(cls.data)
+
+    def test_generated_readme_is_current(self):
+        self.assertEqual(self.readme, (ROOT / "README.md").read_text())
+
+    def test_six_distinct_features(self):
+        apps = self.data["apps"]
+        self.assertEqual(len(apps), 6)
+        self.assertEqual(len({a["repo"] for a in apps}), 6)
+        self.assertEqual(self.readme.count('<td width="50%"'), 6)
+
+    def test_text_is_not_image_only(self):
+        for app in self.data["apps"]:
+            self.assertIn(app["blurb"], self.readme)
+            self.assertIn(app["focus"], self.readme)
+            self.assertTrue(app["alt"])
+
+    def test_local_images_exist_and_decode(self):
+        for path in re.findall(r'(?:src|srcset)="(assets/[^"]+)"', self.readme):
+            with Image.open(ROOT / path) as image:
+                image.verify()
+
+    def test_picture_has_theme_sources_and_fallback(self):
+        self.assertEqual(self.readme.count("<picture>"), 7)
+        self.assertEqual(self.readme.count('(prefers-color-scheme: dark)'), 7)
+        self.assertEqual(self.readme.count('<img src="'), 7)
+
+    def test_no_unverified_live_calls_to_action(self):
+        self.assertNotIn(">Live", self.readme)
+        self.assertNotIn("100.27.41.46", self.readme)
+        self.assertNotIn("img.shields.io", self.readme)
+
+    def test_healthcare_caveat_survives(self):
+        self.assertIn("Synthetic/public data only; not a medical device.", self.readme)
+
+    def test_variable_project_counts(self):
+        for count in (0, 1, 3, 6):
+            data = {**self.data, "apps": self.data["apps"][:count]}
+            self.assertEqual(renderer.render_readme(data).count('<td width="50%"'), count)
+
+    def test_generated_dimensions(self):
+        for mode in renderer.MODES:
+            self.assertEqual(renderer.hero(mode, self.data["profile"]).size, (1600, 420))
+            for app in self.data["apps"]:
+                self.assertEqual(renderer.app_image(app, mode).size, (1000, 580))
+
+    def test_readme_html_is_balanced(self):
+        class Balance(HTMLParser):
+            def __init__(self):
+                super().__init__()
+                self.stack = []
+
+            def handle_starttag(self, tag, attrs):
+                if tag not in ("img", "source", "br", "hr"):
+                    self.stack.append(tag)
+
+            def handle_endtag(self, tag):
+                self.assert_tag(tag)
+
+            def assert_tag(self, tag):
+                if not self.stack or self.stack.pop() != tag:
+                    raise AssertionError(f"Unbalanced tag: {tag}")
+
+        parser = Balance()
+        parser.feed(self.readme)
+        self.assertEqual(parser.stack, [])
+
+    def test_render_is_reproducible(self):
+        with TemporaryDirectory() as temporary:
+            directory = Path(temporary)
+            with patch.object(renderer, "CARDS_DIR", directory):
+                image = renderer.hero("light", self.data["profile"])
+                renderer.save(image, "first.png")
+                renderer.save(image, "second.png")
+                self.assertEqual((directory / "first.png").read_bytes(),
+                                 (directory / "second.png").read_bytes())
+
+
+if __name__ == "__main__":
+    unittest.main()

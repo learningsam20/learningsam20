@@ -1,285 +1,198 @@
 #!/usr/bin/env python3
-"""Compose profile cards and README from sample-apps.json."""
-
+"""Render a GitHub-native portfolio. All editorial content lives in sample-apps.json."""
 from __future__ import annotations
 
 import json
+from html import escape
 from pathlib import Path
-from xml.sax.saxutils import escape
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFont, ImageOps
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA_PATH = ROOT / "sample-apps.json"
 CARDS_DIR = ROOT / "assets" / "cards"
-
-CARD_W, CARD_H = 800, 680
-SHOT_H = 390
-RADIUS = 18
-PAD = 22
-
-PALETTES = {
-    "light": {
-        "page": (246, 248, 250, 255),
-        "card": (255, 255, 255, 255),
-        "border": (208, 215, 222, 255),
-        "ink": (31, 35, 40, 255),
-        "muted": (101, 109, 118, 255),
-        "chip": (246, 248, 250, 255),
-        "chip_ink": (31, 35, 40, 255),
-        "badge": (9, 105, 218, 255),
-        "badge_ink": (255, 255, 255, 255),
-    },
-    "dark": {
-        "page": (13, 17, 23, 255),
-        "card": (22, 27, 34, 255),
-        "border": (48, 54, 61, 255),
-        "ink": (230, 237, 243, 255),
-        "muted": (139, 148, 158, 255),
-        "chip": (13, 17, 23, 255),
-        "chip_ink": (230, 237, 243, 255),
-        "badge": (56, 139, 253, 255),
-        "badge_ink": (13, 17, 23, 255),
-    },
-}
-
-DOMAIN_COLOR = {
-    "SRE": (124, 108, 237, 255),
-    "Governance": (201, 148, 32, 255),
-    "Retail": (219, 97, 116, 255),
-    "Logistics": (31, 167, 157, 255),
+MODES = {
+    "light": {"bg": "#F6F8FA", "card": "#FFFFFF", "ink": "#172B3A",
+              "muted": "#536774", "line": "#D8E2E8", "accent": "#087F78"},
+    "dark": {"bg": "#0D1117", "card": "#161D27", "ink": "#ECF3F6",
+             "muted": "#A8B9C6", "line": "#303F50", "accent": "#69D9C5"},
 }
 
 
-def load_data() -> dict:
-    return json.loads(DATA_PATH.read_text())
-
-
-def font(weight: str, size: int) -> ImageFont.FreeTypeFont:
-    bold = weight == "bold"
-    names = [
-        ROOT / "assets" / "fonts" / ("Inter-SemiBold.ttf" if bold else "Inter-Regular.ttf"),
-        Path(
-            "/System/Library/Fonts/Supplemental/Arial Bold.ttf"
-            if bold
-            else "/System/Library/Fonts/Supplemental/Arial.ttf"
-        ),
-        Path(
-            "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
-            if bold
-            else "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
-        ),
+def font(size: int, bold: bool = False) -> ImageFont.FreeTypeFont:
+    filename = "DejaVuSans-Bold.ttf" if bold else "DejaVuSans.ttf"
+    candidates = [
+        Path("/usr/share/fonts/truetype/dejavu") / filename,
+        Path("/System/Library/Fonts/Supplemental") / ("Arial Bold.ttf" if bold else "Arial.ttf"),
     ]
-    for path in names:
-        if path.exists():
+    for path in candidates:
+        if path.is_file():
             return ImageFont.truetype(str(path), size)
-    return ImageFont.load_default()
+    raise RuntimeError("Install DejaVu Sans (fonts-dejavu-core) before rendering.")
 
 
-def wrap(draw: ImageDraw.ImageDraw, text: str, fnt: ImageFont.FreeTypeFont, width: int) -> list[str]:
-    words = text.split()
-    lines: list[str] = []
-    cur = ""
-    for word in words:
-        trial = f"{cur} {word}".strip()
-        if draw.textlength(trial, font=fnt) <= width:
-            cur = trial
-        else:
-            if cur:
-                lines.append(cur)
-            cur = word
-    if cur:
-        lines.append(cur)
-    return lines or [""]
+def save(image: Image.Image, name: str) -> None:
+    CARDS_DIR.mkdir(parents=True, exist_ok=True)
+    image.convert("RGB").save(CARDS_DIR / name, optimize=True)
 
 
-def cover(path: Path, w: int, h: int) -> Image.Image:
-    im = Image.open(path).convert("RGB")
-    scale = max(w / im.width, h / im.height)
-    nw, nh = max(1, int(im.width * scale)), max(1, int(im.height * scale))
-    im = im.resize((nw, nh), Image.Resampling.LANCZOS)
-    left = max(0, (nw - w) // 2)
-    top = max(0, (nh - h) // 2)
-    return im.crop((left, top, left + w, top + h))
+def hero(mode: str, profile: dict) -> Image.Image:
+    pal = MODES[mode]
+    image = Image.new("RGB", (1600, 420), pal["card"])
+    draw = ImageDraw.Draw(image)
+    draw.rounded_rectangle((1, 1, 1598, 418), 24, outline=pal["line"], width=2)
+    draw.rounded_rectangle((52, 54, 58, 364), 3, fill=pal["accent"])
+    draw.text((88, 49), f'{profile["name"].upper()}  /  AGENT SYSTEMS & APPLIED AI',
+              font=font(20, True), fill=pal["muted"])
+    draw.text((84, 110), "Reliable agents.", font=font(66, True), fill=pal["ink"])
+    draw.text((84, 195), "Deliberate engineering.", font=font(56, True), fill=pal["ink"])
+    draw.text((88, 301), "Durable state. Clear boundaries. Human judgment.",
+              font=font(24), fill=pal["muted"])
+    # A small workflow motif, not a screenshot or an unsupported performance claim.
+    for y in range(60, 370, 24):
+        for x in range(1110, 1540, 24):
+            draw.ellipse((x, y, x + 2, y + 2), fill=pal["line"])
+    labels = [("PLAN", 92), ("POLICY + HUMAN", 178), ("ACT + TRACE", 264)]
+    draw.line((1320, 115, 1320, 308), fill=pal["accent"], width=3)
+    for label, y in labels:
+        draw.rounded_rectangle((1150, y, 1490, y + 58), 14,
+                               fill=pal["bg"], outline=pal["line"], width=2)
+        draw.ellipse((1170, y + 23, 1182, y + 35), fill=pal["accent"])
+        draw.text((1200, y + 17), label, font=font(18, True), fill=pal["ink"])
+    return image
 
 
-def card_canvas(palette: dict) -> tuple[Image.Image, ImageDraw.ImageDraw]:
-    img = Image.new("RGBA", (CARD_W, CARD_H), palette["page"])
-    draw = ImageDraw.Draw(img)
-    draw.rounded_rectangle(
-        (1, 1, CARD_W - 2, CARD_H - 2),
-        radius=RADIUS,
-        fill=palette["card"],
-        outline=palette["border"],
-        width=2,
-    )
-    return img, draw
+def app_image(app: dict, mode: str) -> Image.Image:
+    pal = MODES[mode]
+    image = Image.new("RGB", (1000, 580), pal["card"])
+    draw = ImageDraw.Draw(image)
+    draw.rounded_rectangle((1, 1, 998, 578), 20, outline=pal["line"], width=2)
+    draw.text((28, 22), app["domain"].upper(), font=font(18, True), fill=pal["accent"])
+    draw.text((28, 53), app["name"], font=font(26, True), fill=pal["ink"])
+    if app.get("visual"):
+        # Contain, never crop: workflow edges and approval controls must remain visible.
+        with Image.open(ROOT / app["visual"]) as source:
+            source.load()
+            shot = ImageOps.contain(source.convert("RGB"), (944, 450),
+                                    Image.Resampling.LANCZOS)
+        draw.rounded_rectangle((27, 103, 973, 554), 10, fill=pal["bg"])
+        image.paste(shot, (28 + (944 - shot.width) // 2, 104 + (450 - shot.height) // 2))
+    else:
+        # CloudServe is a service, so show its real pipeline rather than inventing a UI.
+        stages = [("01", "CLASSIFY", "Rules + ML"),
+                  ("02", "RETRIEVE", "Hybrid evidence"),
+                  ("03", "ROUTE", "Code decides"),
+                  ("04", "GUARD", "Validate + log")]
+        draw.text((36, 136), "Support triage, with explicit decisions.",
+                  font=font(27, True), fill=pal["ink"])
+        for i, (number, title, body) in enumerate(stages):
+            x = 34 + i * 240
+            draw.rounded_rectangle((x, 220, x + 212, 382), 16,
+                                   fill=pal["bg"], outline=pal["line"], width=2)
+            draw.text((x + 18, 237), number, font=font(20, True), fill=pal["accent"])
+            draw.text((x + 18, 282), title, font=font(22, True), fill=pal["ink"])
+            draw.text((x + 18, 331), body, font=font(17), fill=pal["muted"])
+            if i < 3:
+                draw.text((x + 216, 282), "›", font=font(28), fill=pal["accent"])
+        draw.rounded_rectangle((34, 430, 966, 524), 14, fill=pal["bg"])
+        draw.text((56, 448), "AUTO-RESPOND OR ESCALATE", font=font(19, True), fill=pal["ink"])
+        draw.text((56, 483), "Evaluation harness · decision audit · observability",
+                  font=font(20), fill=pal["muted"])
+    return image
 
 
-def draw_chips(draw: ImageDraw.ImageDraw, chips: list[str], x: int, y: int, palette: dict) -> None:
-    fnt = font("regular", 16)
-    for chip in chips[:4]:
-        tw = int(draw.textlength(chip, font=fnt))
-        pw, ph = tw + 20, 30
-        draw.rounded_rectangle((x, y, x + pw, y + ph), radius=8, fill=palette["chip"])
-        draw.text((x + 10, y + 6), chip, font=fnt, fill=palette["chip_ink"])
-        x += pw + 8
-
-
-def render_app_card(app: dict, mode: str) -> Image.Image:
-    pal = PALETTES[mode]
-    img, draw = card_canvas(pal)
-    shot_w = CARD_W - PAD * 2
-    shot = cover(ROOT / app["visual"], shot_w, SHOT_H)
-    shot_x, shot_y = PAD, PAD
-    mask = Image.new("L", (shot_w, SHOT_H), 0)
-    ImageDraw.Draw(mask).rounded_rectangle((0, 0, shot_w - 1, SHOT_H - 1), radius=10, fill=255)
-    img.paste(shot, (shot_x, shot_y), mask)
-
-    if app.get("video"):
-        bf, label = font("bold", 13), "VIDEO"
-        tw = int(draw.textlength(label, font=bf))
-        bx = shot_x + shot_w - tw - 28
-        by = shot_y + 12
-        draw.rounded_rectangle((bx, by, bx + tw + 18, by + 26), radius=6, fill=pal["badge"])
-        draw.text((bx + 9, by + 5), label, font=bf, fill=pal["badge_ink"])
-
-    y = shot_y + SHOT_H + 18
-    dot = DOMAIN_COLOR.get(app["domain"], pal["badge"])
-    draw.ellipse((PAD, y + 4, PAD + 10, y + 14), fill=dot)
-    draw.text((PAD + 18, y), app["domain"].upper(), font=font("bold", 13), fill=pal["muted"])
-    y += 28
-    draw.text((PAD, y), app["name"], font=font("bold", 30), fill=pal["ink"])
-    y += 42
-    desc_font = font("regular", 17)
-    for line in wrap(draw, app["blurb"], desc_font, CARD_W - PAD * 2)[:2]:
-        draw.text((PAD, y), line, font=desc_font, fill=pal["muted"])
-        y += 24
-    y += 10
-    draw_chips(draw, app["stack"], PAD, y, pal)
-    return img.convert("RGB")
-
-
-def render_board(title: str, columns: list[dict], mode: str, *, kind: str) -> Image.Image:
-    pal = PALETTES[mode]
-    width, height = 1600, 300 if kind == "stack" else 248
-    img = Image.new("RGBA", (width, height), pal["page"])
-    draw = ImageDraw.Draw(img)
-    draw.text((8, 8), title, font=font("bold", 22), fill=pal["ink"])
-    n = len(columns)
-    gap = 16
-    top = 52
-    col_w = (width - gap * (n - 1)) // n
-    col_h = height - top - 8
-    for i, col in enumerate(columns):
-        x = i * (col_w + gap)
-        accent = list(DOMAIN_COLOR.values())[i % len(DOMAIN_COLOR)]
-        draw.rounded_rectangle(
-            (x, top, x + col_w, top + col_h),
-            radius=16,
-            fill=pal["card"],
-            outline=pal["border"],
-            width=2,
-        )
-        draw.rectangle((x + 2, top + 2, x + 8, top + col_h - 2), fill=accent)
-        draw.text((x + 24, top + 20), col["title"].upper(), font=font("bold", 13), fill=pal["muted"])
-        if kind == "stack":
-            yy = top + 54
-            for item in col["items"][:4]:
-                draw.ellipse((x + 26, yy + 8, x + 34, yy + 16), fill=accent)
-                draw.text((x + 44, yy), item, font=font("bold", 20), fill=pal["ink"])
-                yy += 38
-        else:
-            body_font = font("regular", 16)
-            yy = top + 52
-            for line in wrap(draw, col["body"], body_font, col_w - 52)[:4]:
-                draw.text((x + 24, yy), line, font=body_font, fill=pal["muted"])
-                yy += 22
-    return img.convert("RGB")
-
-
-def save(img: Image.Image, path: Path) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    img.save(path, "PNG", optimize=True)
-
-
-def pair(light: str, dark: str, alt: str) -> str:
+def picture(stem: str, alt: str, width: str = "100%") -> str:
+    label = escape(alt, quote=True)
     return (
-        f'<img src="{light}#gh-light-mode-only" alt="{escape(alt)}" />'
-        f'<img src="{dark}#gh-dark-mode-only" alt="{escape(alt)}" />'
+        "<picture>"
+        f'<source media="(prefers-color-scheme: dark)" srcset="assets/cards/{stem}-dark.png">'
+        f'<source media="(prefers-color-scheme: light)" srcset="assets/cards/{stem}-light.png">'
+        f'<img src="assets/cards/{stem}-light.png" alt="{label}" width="{width}">'
+        "</picture>"
     )
 
 
-def cell_html(app: dict) -> str:
-    media = app.get("video") or app.get("live") or f"https://github.com/{app['repo']}"
-    links = [f'<a href="https://github.com/{app["repo"]}">Code</a>']
+def app_cell(app: dict) -> str:
+    repo = f'https://github.com/{app["repo"]}'
+    primary = app.get("video") or repo
+    links = [f'<a href="{repo}">Source code</a>']
     if app.get("video"):
-        links.insert(0, f'<a href="{escape(app["video"])}">Video</a>')
-    if app.get("live"):
-        links.insert(1 if app.get("video") else 0, f'<a href="{escape(app["live"])}">Live</a>')
-    lid, did = f"assets/cards/{app['id']}-light.png", f"assets/cards/{app['id']}-dark.png"
+        links.insert(0, f'<a href="{escape(app["video"], quote=True)}">Watch demo ↗</a>')
+    if app.get("evidence"):
+        links.append(f'<a href="{escape(app["evidence"], quote=True)}">Evaluation ↗</a>')
     return f"""<td width="50%" valign="top">
-<a href="{escape(media)}">{pair(lid, did, app["name"])}</a>
-<p>{' · '.join(links)}</p>
+<a href="{primary}">{picture(app["id"], app["alt"])}</a>
+<h3><a href="{repo}">{escape(app["name"])}</a></h3>
+<p>{escape(app["blurb"])}</p>
+<p><strong>Engineering focus:</strong> {escape(app["focus"])}</p>
+<p><sub>{escape(" · ".join(app["stack"]))}</sub></p>
+<p>{' &nbsp;·&nbsp; '.join(links)}</p>
 </td>"""
 
 
 def render_readme(data: dict) -> str:
-    apps = data["apps"]
     profile = data["profile"]
-    table = (
-        "<table>\n<tr>\n"
-        + cell_html(apps[0])
-        + "\n"
-        + cell_html(apps[1])
-        + "\n</tr>\n<tr>\n"
-        + cell_html(apps[2])
-        + "\n"
-        + cell_html(apps[3])
-        + "\n</tr>\n</table>"
-    )
-    return f"""<!-- Generated by scripts/render_readme.py. Edit sample-apps.json. -->
-# {escape(profile["name"])}
+    rows = []
+    for index in range(0, len(data["apps"]), 2):
+        rows.append("<tr>\n" + "\n".join(app_cell(app) for app in data["apps"][index:index + 2]) + "\n</tr>")
+    approach = "\n".join(f'- **{p["title"]}.** {p["body"]}' for p in data["approach"])
+    stack = "\n".join(f'| **{p["title"]}** | {" · ".join(p["items"])} |' for p in data["taxonomy"])
+    more = "\n".join(f'- **[{p["name"]}](https://github.com/{p["repo"]})** — {p["blurb"]}' for p in data["more"])
+    return f"""<!-- Generated by scripts/render_readme.py. Edit sample-apps.json, then run the renderer. -->
+{picture("hero", "Sam — Reliable agents. Deliberate engineering. Durable state, clear boundaries, human judgment.")}
 
-{escape(profile["one_liner"])}
+# Hi, I'm {escape(profile["name"])}.
 
-*{escape(profile["tagline"])}*
+{profile["one_liner"]}
 
-## Work
+*{profile["tagline"]}*
 
-{table}
+[Selected work](#selected-work) &nbsp;·&nbsp; [Engineering principles](#engineering-principles) &nbsp;·&nbsp; [Tools I work with](#tools-i-work-with) &nbsp;·&nbsp; [All repositories](https://github.com/{profile["handle"]}?tab=repositories)
 
-## How I build
+---
 
-<div align="center">
-{pair("assets/cards/approach-light.png", "assets/cards/approach-dark.png", "How I build")}
-</div>
+## Selected work
 
-## Stack
+Six projects spanning agent reliability, governance, cloud orchestration, and applied AI.
+Start with **IncidentTwin** for durable execution or **Agent Control Plane** for policy and auditability.
 
-<div align="center">
-{pair("assets/cards/stack-light.png", "assets/cards/stack-dark.png", "Stack")}
-</div>
+<table>
+{chr(10).join(rows)}
+</table>
+
+These are engineering projects and demonstrations; repository documentation covers setup, operating modes, and limitations. Videos and source are the primary entry points, not availability promises for hosted demos.
+
+## Engineering principles
+
+{approach}
+
+## Tools I work with
+
+| Area | Technologies |
+| :--- | :--- |
+{stack}
+
+<details>
+<summary><strong>More work — logistics, retrieval, and cloud-native agents</strong></summary>
+
+{more}
+
+</details>
+
+---
+
+**Interested in the engineering?** Each featured repository includes its own architecture and setup documentation.
 """
 
 
 def main() -> None:
-    data = load_data()
-    CARDS_DIR.mkdir(parents=True, exist_ok=True)
-    for app in data["apps"]:
-        for mode in ("light", "dark"):
-            save(render_app_card(app, mode), CARDS_DIR / f"{app['id']}-{mode}.png")
-    for mode in ("light", "dark"):
-        save(
-            render_board("How I build", data["approach"], mode, kind="approach"),
-            CARDS_DIR / f"approach-{mode}.png",
-        )
-        save(
-            render_board("Stack", data["taxonomy"], mode, kind="stack"),
-            CARDS_DIR / f"stack-{mode}.png",
-        )
-    (ROOT / "README.md").write_text(render_readme(data))
-    print("Rendered profile cards")
+    data = json.loads(DATA_PATH.read_text(encoding="utf-8"))
+    for mode in MODES:
+        save(hero(mode, data["profile"]), f"hero-{mode}.png")
+        for app in data["apps"]:
+            save(app_image(app, mode), f'{app["id"]}-{mode}.png')
+    (ROOT / "README.md").write_text(render_readme(data), encoding="utf-8")
+    print(f'Rendered {len(data["apps"])} showcases in light and dark themes.')
 
 
 if __name__ == "__main__":
