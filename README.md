@@ -58,8 +58,6 @@
 </tr>
 </table>
 
-<sub>⌁ Code, demo, and evaluation icons sit beside each title. Sahyog uses synthetic/public data and is not a medical device.</sub>
-
 ## How I work
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/approach-dark.png"><source media="(prefers-color-scheme: light)" srcset="assets/cards/approach-light.png"><img src="assets/cards/approach-light.png" alt="1. Frame the problem: Find the constraint. Question the default. → 2. Experiment early: Try new tech. Keep what adds value. → 3. Build end to end: Prototype quickly. Engineer the boundaries. → 4. Measure. Iterate.: Test failure paths. Improve with evidence." width="100%"></picture>
