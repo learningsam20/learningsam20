@@ -3,24 +3,24 @@
     "name": "Sam",
     "handle": "learningsam20",
     "tagline": "Solve problems… with or without tech.",
-    "one_liner": "I build agent systems with an emphasis on **durable execution, policy boundaries, and human oversight**. My projects connect AI to real workflows—from incident response and cloud orchestration to healthcare and retail."
+    "one_liner": "I turn emerging AI capabilities into **end-to-end applications**—combining rapid experimentation with the engineering that makes a system worth using. This portfolio brings together agent orchestration, cloud infrastructure, retrieval, and product design across six distinct problem spaces."
   },
   "approach": [
     {
-      "title": "Make state durable",
-      "body": "Persist checkpoints and useful memory so interrupted work can resume instead of starting from a blank prompt."
+      "title": "Explore early",
+      "body": "Try new models, frameworks, and cloud capabilities on real problems."
     },
     {
-      "title": "Put policy before action",
-      "body": "Use scoped identity, explicit authorization, and review gates before an agent changes anything consequential."
+      "title": "Build fast",
+      "body": "Get an end-to-end workflow working. Refine what the experiment reveals."
     },
     {
-      "title": "Ground decisions in tools",
-      "body": "Use deterministic code for scheduling, scoring, and access checks; use models where language and synthesis help."
+      "title": "Engineer the boundaries",
+      "body": "Durable state. Grounded tools. Scoped access. Human control."
     },
     {
-      "title": "Make behavior inspectable",
-      "body": "Keep evidence, evaluation, traces, and decision records close to the workflow—not as an afterthought."
+      "title": "Learn from evidence",
+      "body": "Trace behavior, test failure paths, and let evaluations guide the next iteration."
     }
   ],
   "taxonomy": [
@@ -35,8 +35,9 @@
       "id": "incidenttwin",
       "name": "IncidentTwin",
       "domain": "01 / Reliability",
-      "blurb": "An SRE command center that connects incident diagnosis, operational memory, and human-reviewed remediation.",
-      "focus": "Durable checkpoints, failure-aware retrieval, and explicit approval before remediation.",
+      "hook": "An agent that survives the outage.",
+      "blurb": "An incident-response agent should survive its own crash. IncidentTwin checkpoints execution, learns from past failures, and puts remediation behind an operator's approval.",
+      "features": ["Durable checkpoints", "Failure-aware RAG", "Human approval", "Bedrock + CockroachDB"],
       "stack": ["LangGraph", "FastAPI", "CockroachDB", "AWS Bedrock"],
       "repo": "learningsam20/agentic_incident_twin",
       "video": "https://youtu.be/kwHQFXjggWY",
@@ -47,8 +48,9 @@
       "id": "controlplane",
       "name": "Agent Control Plane",
       "domain": "02 / Governance",
-      "blurb": "A governance layer that makes agent identity, policy decisions, delegation, and data lineage visible in one console.",
-      "focus": "Signed actions, default-deny authorization, and a tamper-evident audit chain.",
+      "hook": "Give agents capability. Not blind trust.",
+      "blurb": "Giving an agent a tool is easy. Governing what it does is harder. This control plane signs actions, enforces policy, and connects every decision to an auditable data-lineage trail.",
+      "features": ["Ed25519-signed actions", "OPA / Rego policies", "DataHub lineage", "Hash-chained audit"],
       "stack": ["OPA / Rego", "DataHub", "LangGraph", "OpenTelemetry"],
       "repo": "learningsam20/agent_control_plane",
       "video": "https://github.com/learningsam20/agent_control_plane/blob/main/assets/demo_video.mp4",
@@ -57,10 +59,11 @@
     },
     {
       "id": "azureflow",
-      "name": "Agent Flow / Azure",
+      "name": "Agent Flow",
       "domain": "03 / Cloud orchestration",
-      "blurb": "A multi-agent workflow platform combining Microsoft Foundry agents with Azure-native orchestration and human approval.",
-      "focus": "Managed identity, declarative workflows, role-scoped access, and pause/resume controls.",
+      "hook": "Orchestration, native to the cloud.",
+      "blurb": "Move beyond a local agent loop. Foundry agents and Azure Logic Apps coordinate multi-step work, pause for human decisions, and resume through cloud-native services.",
+      "features": ["Microsoft Foundry", "Logic Apps orchestration", "Managed identity", "Pause / approve / resume"],
       "stack": ["Microsoft Foundry", "Logic Apps", "FastAPI", "Cosmos DB"],
       "repo": "learningsam20/agent-flow-azure",
       "video": "https://youtu.be/0E8yZyupPd0",
@@ -69,10 +72,11 @@
     },
     {
       "id": "cloudserve",
-      "name": "CloudServe Assistant",
+      "name": "CloudServe",
       "domain": "04 / Evaluation & retrieval",
-      "blurb": "A support-triage service that classifies requests, retrieves evidence, and routes to a guarded response or escalation.",
-      "focus": "Rules-first routing, hybrid retrieval, an offline evaluation harness, and decision logging.",
+      "hook": "Know when not to answer.",
+      "blurb": "A support assistant needs to know when not to answer. CloudServe combines rules, trained classifiers, and hybrid retrieval to choose a grounded response—or escalate.",
+      "features": ["Rules + ML routing", "Hybrid retrieval", "Offline evaluation", "Prometheus telemetry"],
       "stack": ["LangGraph", "scikit-learn", "Chroma", "Prometheus"],
       "repo": "learningsam20/cloudserve-assist",
       "evidence": "https://github.com/learningsam20/cloudserve-assist/tree/main/evaluation/results",
@@ -81,10 +85,11 @@
     },
     {
       "id": "sahyog",
-      "name": "Sahyog Care Companion",
+      "name": "Sahyog",
       "domain": "05 / Healthcare workflows",
-      "blurb": "A demonstration of care intake, appointment booking, cited record questions, and clinician-reviewed consultation drafts.",
-      "focus": "Role-scoped records, gated data egress, and explicit clinician sign-off. Synthetic/public data only; not a medical device.",
+      "hook": "Less admin. Clinicians in control.",
+      "blurb": "Connect the care journey, not just the chat. Sahyog brings intake, booking, record-grounded answers, and consultation drafts into one role-aware workflow with clinician sign-off.",
+      "features": ["Record-grounded RAG", "Clinician sign-off", "Keycloak + pgvector", "Gated data egress"],
       "stack": ["FastAPI", "React", "PostgreSQL / pgvector", "Keycloak"],
       "repo": "learningsam20/healthcare_companion",
       "video": "https://youtu.be/JolTY535foc",
@@ -95,8 +100,9 @@
       "id": "verafit",
       "name": "VeraFit AI",
       "domain": "06 / Applied product AI",
-      "blurb": "A virtual try-on and shopping prototype that combines image generation, color analysis, preference signals, and merchant insights.",
-      "focus": "Parallel specialist agents with inspectable fit, color, and fabric scoring.",
+      "hook": "A try-on image is only the start.",
+      "blurb": "Go beyond generating a try-on image. VeraFit runs specialist agents in parallel to explore fit consistency, color harmony, fabric compatibility, and shopper preferences.",
+      "features": ["Parallel agent fan-out", "YouCam virtual try-on", "SSIM comparison", "CIELab color analysis"],
       "stack": ["React", "FastAPI", "LangGraph", "YouCam"],
       "repo": "learningsam20/VeraFitAI",
       "video": "https://youtu.be/PdCjiCqF1f0",

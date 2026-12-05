@@ -37,28 +37,31 @@ def save(image: Image.Image, name: str) -> None:
 
 
 def hero(mode: str, profile: dict) -> Image.Image:
-    pal = MODES[mode]
-    image = Image.new("RGB", (1600, 420), pal["card"])
+    image = Image.new("RGB", (1600, 460))
+    # A deliberately dark masthead works in either GitHub theme.
+    for y in range(460):
+        t = y / 459
+        color = tuple(int(a + (b - a) * t) for a, b in zip((13, 24, 36), (22, 43, 56)))
+        ImageDraw.Draw(image).line((0, y, 1600, y), fill=color)
     draw = ImageDraw.Draw(image)
-    draw.rounded_rectangle((1, 1, 1598, 418), 24, outline=pal["line"], width=2)
-    draw.rounded_rectangle((52, 54, 58, 364), 3, fill=pal["accent"])
-    draw.text((88, 49), f'{profile["name"].upper()}  /  AGENT SYSTEMS & APPLIED AI',
-              font=font(20, True), fill=pal["muted"])
-    draw.text((84, 110), "Reliable agents.", font=font(66, True), fill=pal["ink"])
-    draw.text((84, 195), "Deliberate engineering.", font=font(56, True), fill=pal["ink"])
-    draw.text((88, 301), "Durable state. Clear boundaries. Human judgment.",
-              font=font(24), fill=pal["muted"])
-    # A small workflow motif, not a screenshot or an unsupported performance claim.
-    for y in range(60, 370, 24):
-        for x in range(1110, 1540, 24):
-            draw.ellipse((x, y, x + 2, y + 2), fill=pal["line"])
-    labels = [("PLAN", 92), ("POLICY + HUMAN", 178), ("ACT + TRACE", 264)]
-    draw.line((1320, 115, 1320, 308), fill=pal["accent"], width=3)
-    for label, y in labels:
-        draw.rounded_rectangle((1150, y, 1490, y + 58), 14,
-                               fill=pal["bg"], outline=pal["line"], width=2)
-        draw.ellipse((1170, y + 23, 1182, y + 35), fill=pal["accent"])
-        draw.text((1200, y + 17), label, font=font(18, True), fill=pal["ink"])
+    draw.text((64, 45), "APPLIED AI   /   CLOUD   /   EXPERIMENTATION",
+              font=font(20, True), fill="#7EE6CC")
+    draw.text((57, 107), "From emerging tech", font=font(82, True), fill="#F2F6F8")
+    draw.text((57, 210), "to working systems.", font=font(82, True), fill="#F2F6F8")
+    draw.line((64, 341, 164, 341), fill="#7EE6CC", width=5)
+    draw.text((64, 377), "Explore quickly. Build deeply. Keep learning.",
+              font=font(27), fill="#B4C4CF")
+    # Abstract connected capabilities: no fabricated metrics or experience claims.
+    for x in range(1180, 1550, 30):
+        for y in range(60, 410, 30):
+            draw.ellipse((x, y, x + 2, y + 2), fill="#34515E")
+    nodes = [(1240, 134), (1460, 220), (1260, 340), (1350, 230)]
+    for a, b in [(0, 3), (1, 3), (2, 3), (0, 1), (1, 2)]:
+        draw.line((*nodes[a], *nodes[b]), fill="#416F7C", width=2)
+    for i, (x, y) in enumerate(nodes):
+        draw.ellipse((x - 13, y - 13, x + 13, y + 13), fill="#102C37", outline="#7EE6CC", width=3)
+        if i == 3:
+            draw.ellipse((x - 5, y - 5, x + 5, y + 5), fill="#7EE6CC")
     return image
 
 
@@ -68,7 +71,7 @@ def app_image(app: dict, mode: str) -> Image.Image:
     draw = ImageDraw.Draw(image)
     draw.rounded_rectangle((1, 1, 998, 578), 20, outline=pal["line"], width=2)
     draw.text((28, 22), app["domain"].upper(), font=font(18, True), fill=pal["accent"])
-    draw.text((28, 53), app["name"], font=font(26, True), fill=pal["ink"])
+    draw.text((28, 53), app["hook"], font=font(27, True), fill=pal["ink"])
     if app.get("visual"):
         # Contain, never crop: workflow edges and approval controls must remain visible.
         with Image.open(ROOT / app["visual"]) as source:
@@ -101,6 +104,36 @@ def app_image(app: dict, mode: str) -> Image.Image:
     return image
 
 
+def feature_capsules(app: dict, mode: str) -> Image.Image:
+    pal = MODES[mode]
+    image = Image.new("RGB", (1000, 150), pal["card"])
+    draw = ImageDraw.Draw(image)
+    for index, label in enumerate(app["features"]):
+        x, y = 4 + (index % 2) * 500, 4 + (index // 2) * 74
+        draw.rounded_rectangle((x, y, x + 482, y + 60), 30,
+                               fill=pal["bg"], outline=pal["line"], width=2)
+        draw.ellipse((x + 22, y + 25, x + 32, y + 35), fill=pal["accent"])
+        draw.text((x + 48, y + 15), label, font=font(24), fill=pal["ink"])
+    return image
+
+
+def render_icon(kind: str) -> Image.Image:
+    image = Image.new("RGB", (64, 64), "#132B39")
+    draw = ImageDraw.Draw(image)
+    draw.rounded_rectangle((1, 1, 62, 62), 12, outline="#417A7D", width=2)
+    if kind == "video":
+        draw.polygon(((26, 19), (26, 45), (46, 32)), fill="#8AE8CF")
+    elif kind == "code":
+        draw.line((22, 22, 12, 32, 22, 42), fill="#8AE8CF", width=3)
+        draw.line((42, 22, 52, 32, 42, 42), fill="#8AE8CF", width=3)
+        draw.line((36, 17, 28, 47), fill="#8AE8CF", width=3)
+    else:
+        draw.line((19, 45, 19, 19), fill="#8AE8CF", width=3)
+        draw.line((19, 45, 48, 45), fill="#8AE8CF", width=3)
+        draw.line((24, 36, 32, 28, 39, 32, 48, 19), fill="#8AE8CF", width=3)
+    return image
+
+
 def picture(stem: str, alt: str, width: str = "100%") -> str:
     label = escape(alt, quote=True)
     return (
@@ -112,61 +145,70 @@ def picture(stem: str, alt: str, width: str = "100%") -> str:
     )
 
 
-def app_cell(app: dict) -> str:
+def project_title(app: dict) -> str:
     repo = f'https://github.com/{app["repo"]}'
-    primary = app.get("video") or repo
-    links = [f'<a href="{repo}">Source code</a>']
+    icons = [f'<a href="{repo}" title="View source code"><img src="assets/cards/icon-code.png" alt="Source code" width="26" height="26"></a>']
     if app.get("video"):
-        links.insert(0, f'<a href="{escape(app["video"], quote=True)}">Watch demo ↗</a>')
+        icons.append(f'<a href="{escape(app["video"], quote=True)}" title="Watch demo"><img src="assets/cards/icon-video.png" alt="Watch demo" width="26" height="26"></a>')
     if app.get("evidence"):
-        links.append(f'<a href="{escape(app["evidence"], quote=True)}">Evaluation ↗</a>')
-    return f"""<td width="50%" valign="top">
-<a href="{primary}">{picture(app["id"], app["alt"])}</a>
-<h3><a href="{repo}">{escape(app["name"])}</a></h3>
-<p>{escape(app["blurb"])}</p>
-<p><strong>Engineering focus:</strong> {escape(app["focus"])}</p>
-<p><sub>{escape(" · ".join(app["stack"]))}</sub></p>
-<p>{' &nbsp;·&nbsp; '.join(links)}</p>
-</td>"""
+        icons.append(f'<a href="{escape(app["evidence"], quote=True)}" title="View evaluation"><img src="assets/cards/icon-evaluation.png" alt="Evaluation" width="26" height="26"></a>')
+    return f'<h3>{escape(app["name"])} &nbsp; {" ".join(icons)}</h3>'
+
+
+def project_pair(apps: list[dict]) -> str:
+    """Shared rows keep titles, media, descriptions and capsule blocks aligned.
+
+    GitHub strips custom CSS; alignment must be structural, not CSS-dependent.
+    """
+    rows = []
+    for section in ("title", "media", "story", "features"):
+        cells = []
+        for app in apps:
+            if section == "title":
+                content = project_title(app)
+            elif section == "media":
+                target = app.get("video") or f'https://github.com/{app["repo"]}'
+                content = f'<a href="{target}">{picture(app["id"], app["alt"])}</a>'
+            elif section == "story":
+                content = f'<p>{escape(app["blurb"])}</p>'
+            else:
+                content = '<p><strong>Prominent tech features</strong></p>' + picture(
+                    f'{app["id"]}-features', "; ".join(app["features"]))
+            cells.append(f'<td width="50%" valign="top">{content}</td>')
+        rows.append("<tr>\n" + "\n".join(cells) + "\n</tr>")
+    return "<table>\n" + "\n".join(rows) + "\n</table>"
 
 
 def render_readme(data: dict) -> str:
     profile = data["profile"]
     rows = []
     for index in range(0, len(data["apps"]), 2):
-        rows.append("<tr>\n" + "\n".join(app_cell(app) for app in data["apps"][index:index + 2]) + "\n</tr>")
+        rows.append(project_pair(data["apps"][index:index + 2]))
     approach = "\n".join(f'- **{p["title"]}.** {p["body"]}' for p in data["approach"])
     stack = "\n".join(f'| **{p["title"]}** | {" · ".join(p["items"])} |' for p in data["taxonomy"])
     more = "\n".join(f'- **[{p["name"]}](https://github.com/{p["repo"]})** — {p["blurb"]}' for p in data["more"])
-    return f"""<!-- Generated by scripts/render_readme.py. Edit sample-apps.json, then run the renderer. -->
-{picture("hero", "Sam — Reliable agents. Deliberate engineering. Durable state, clear boundaries, human judgment.")}
-
-# Hi, I'm {escape(profile["name"])}.
+    result = f"""<!-- Generated by scripts/render_readme.py. Edit sample-apps.json, then run the renderer. -->
+{picture("hero", "From emerging tech to working systems. Applied AI, cloud, experimentation. Explore quickly. Build deeply. Keep learning.")}
 
 {profile["one_liner"]}
 
-*{profile["tagline"]}*
-
-[Selected work](#selected-work) &nbsp;·&nbsp; [Engineering principles](#engineering-principles) &nbsp;·&nbsp; [Tools I work with](#tools-i-work-with) &nbsp;·&nbsp; [All repositories](https://github.com/{profile["handle"]}?tab=repositories)
+[Selected builds](#selected-builds) &nbsp;·&nbsp; [How I work](#how-i-work) &nbsp;·&nbsp; [Toolkit](#toolkit) &nbsp;·&nbsp; [All repositories ↗](https://github.com/{profile["handle"]}?tab=repositories)
 
 ---
 
-## Selected work
+## Selected builds
 
-Six projects spanning agent reliability, governance, cloud orchestration, and applied AI.
-Start with **IncidentTwin** for durable execution or **Agent Control Plane** for policy and auditability.
+From agents that recover after a crash to policy-checked actions and parallel visual reasoning—six ways to move beyond a chat interface.
 
-<table>
 {chr(10).join(rows)}
-</table>
 
-These are engineering projects and demonstrations; repository documentation covers setup, operating modes, and limitations. Videos and source are the primary entry points, not availability promises for hosted demos.
+<sub>⌁ Code, demo, and evaluation icons sit beside each title. Sahyog uses synthetic/public data and is not a medical device.</sub>
 
-## Engineering principles
+## How I work
 
 {approach}
 
-## Tools I work with
+## Toolkit
 
 | Area | Technologies |
 | :--- | :--- |
@@ -179,10 +221,8 @@ These are engineering projects and demonstrations; repository documentation cove
 
 </details>
 
----
-
-**Interested in the engineering?** Each featured repository includes its own architecture and setup documentation.
 """
+    return result.rstrip() + "\n"
 
 
 def main() -> None:
@@ -191,6 +231,9 @@ def main() -> None:
         save(hero(mode, data["profile"]), f"hero-{mode}.png")
         for app in data["apps"]:
             save(app_image(app, mode), f'{app["id"]}-{mode}.png')
+            save(feature_capsules(app, mode), f'{app["id"]}-features-{mode}.png')
+    for kind in ("code", "video", "evaluation"):
+        save(render_icon(kind), f"icon-{kind}.png")
     (ROOT / "README.md").write_text(render_readme(data), encoding="utf-8")
     print(f'Rendered {len(data["apps"])} showcases in light and dark themes.')
 

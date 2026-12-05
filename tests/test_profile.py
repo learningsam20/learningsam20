@@ -4,6 +4,7 @@ import json
 import re
 import unittest
 from html.parser import HTMLParser
+from html import unescape
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
@@ -29,12 +30,12 @@ class ProfileTests(unittest.TestCase):
         apps = self.data["apps"]
         self.assertEqual(len(apps), 6)
         self.assertEqual(len({a["repo"] for a in apps}), 6)
-        self.assertEqual(self.readme.count('<td width="50%"'), 6)
+        self.assertEqual(self.readme.count('<td width="50%"'), 24)
 
     def test_text_is_not_image_only(self):
         for app in self.data["apps"]:
-            self.assertIn(app["blurb"], self.readme)
-            self.assertIn(app["focus"], self.readme)
+            self.assertIn(app["blurb"], unescape(self.readme))
+            self.assertIn("; ".join(app["features"]), self.readme)
             self.assertTrue(app["alt"])
 
     def test_local_images_exist_and_decode(self):
@@ -43,9 +44,9 @@ class ProfileTests(unittest.TestCase):
                 image.verify()
 
     def test_picture_has_theme_sources_and_fallback(self):
-        self.assertEqual(self.readme.count("<picture>"), 7)
-        self.assertEqual(self.readme.count('(prefers-color-scheme: dark)'), 7)
-        self.assertEqual(self.readme.count('<img src="'), 7)
+        self.assertEqual(self.readme.count("<picture>"), 13)
+        self.assertEqual(self.readme.count('(prefers-color-scheme: dark)'), 13)
+        self.assertEqual(self.readme.count('<img src="'), 25)
 
     def test_no_unverified_live_calls_to_action(self):
         self.assertNotIn(">Live", self.readme)
@@ -53,18 +54,41 @@ class ProfileTests(unittest.TestCase):
         self.assertNotIn("img.shields.io", self.readme)
 
     def test_healthcare_caveat_survives(self):
-        self.assertIn("Synthetic/public data only; not a medical device.", self.readme)
+        self.assertIn("synthetic/public data and is not a medical device.", self.readme)
 
     def test_variable_project_counts(self):
         for count in (0, 1, 3, 6):
             data = {**self.data, "apps": self.data["apps"][:count]}
-            self.assertEqual(renderer.render_readme(data).count('<td width="50%"'), count)
+            self.assertEqual(renderer.render_readme(data).count('<td width="50%"'), count * 4)
 
     def test_generated_dimensions(self):
         for mode in renderer.MODES:
-            self.assertEqual(renderer.hero(mode, self.data["profile"]).size, (1600, 420))
+            self.assertEqual(renderer.hero(mode, self.data["profile"]).size, (1600, 460))
             for app in self.data["apps"]:
                 self.assertEqual(renderer.app_image(app, mode).size, (1000, 580))
+                self.assertEqual(renderer.feature_capsules(app, mode).size, (1000, 150))
+
+    def test_updated_editorial_direction(self):
+        self.assertNotIn("Engineering focus", self.readme)
+        self.assertNotIn("Hi, I'm", self.readme)
+        self.assertNotIn(">Source code</a>", self.readme)
+        self.assertEqual(self.readme.count("Prominent tech features"), 6)
+        self.assertEqual(self.readme.count('alt="Watch demo"'), 5)
+        self.assertEqual(self.readme.count('alt="Source code"'), 6)
+        self.assertIn("rapid experimentation", self.readme)
+
+    def test_each_pair_uses_shared_alignment_rows(self):
+        for index in range(0, 6, 2):
+            pair = renderer.project_pair(self.data["apps"][index:index + 2])
+            self.assertEqual(pair.count("<tr>"), 4)
+            self.assertEqual(pair.count('<td width="50%"'), 8)
+
+    def test_capsule_labels_fit_without_clipping(self):
+        measure = renderer.ImageDraw.Draw(Image.new("RGB", (1, 1)))
+        for app in self.data["apps"]:
+            self.assertEqual(len(app["features"]), 4)
+            for label in app["features"]:
+                self.assertLess(measure.textlength(label, font=renderer.font(24)), 420)
 
     def test_readme_html_is_balanced(self):
         class Balance(HTMLParser):

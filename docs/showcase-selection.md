@@ -41,17 +41,23 @@ first impression for this positioning. A fork is not presented as original work.
 
 ## Presentation rules
 
-- Six features in a two-column GitHub-native table, ordered by complementary
-  engineering signal. Pin the same six repositories manually on the profile.
+- Six features in three two-column GitHub-native tables, ordered by complementary
+  engineering signal. Each pair shares title, media, story, and feature rows so
+  all corresponding elements align without custom CSS. Pin the same six repositories manually on the profile.
 - Light/dark images use `<picture>` with a normal light fallback.
-- Headlines, descriptions, engineering focus, stacks, and links remain real
-  HTML/Markdown text. They are readable without loading images.
+- Project titles and stories remain native HTML text. Plain titles have compact
+  source/video icons beside them, with an evaluation icon where applicable.
+  Prominent technical features are presented as equal-sized capsule grids with
+  descriptive alternative text; there are no redundant source-code footer links.
 - Screenshots use contain scaling rather than cropping away controls.
 - No external stats-card services, tracking badges, autoplay, or animated typing.
 - Prefer video, code, and committed evaluation evidence to potentially dormant
   “Live” endpoints. No hosted-demo uptime was verified during this work.
 - No unsupported claims of production readiness, clinical validation, fit
   prediction accuracy, or measured customer impact.
+- The masthead and opening emphasize emerging technology, rapid experimentation,
+  and end-to-end systems instead of a personal-name heading. Experience is shown
+  through project mechanisms, not invented years, titles, or speed metrics.
 
 ## Maintenance
 
